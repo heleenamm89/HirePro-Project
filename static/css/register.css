@@ -1,0 +1,150 @@
+
+.main-container{
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    background-image: url("/static/images/backreg.png");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-left: 50px;
+    /* align-items: center; */
+}
+.main-container h3{
+    padding-top: 30px;
+    text-align: center;
+}
+
+.register-content{
+    display: flex;
+    flex-direction: row;
+    padding: 30px;
+    border-radius: 10px;
+    width: 100%;
+}
+
+.register-user{
+    background-color: rgb(245, 231, 253);
+    opacity: 70%;
+    display: flex;
+    flex-direction: column;
+    /* justify-content: center; */
+    width: 450px;
+    padding: 40px;
+    margin-right: 2rem;
+    border-radius: 10px;
+    border: 0px;
+    box-shadow: 0 14px 20px rgb(0,0,0,0.30);
+}
+
+.register-user input{
+    width: 350px;
+    height: 35px;
+    margin-bottom: 1rem;
+    border-radius: 10px;
+    border: 0px;
+}
+
+.register-user select{
+    width: 350px;
+    height: 35px;
+    margin-bottom: 1rem;
+    border-radius: 10px;
+    border: 0px;
+}
+
+.register-details{
+    background-color: rgb(245, 231, 253);
+    opacity: 70%;
+    display: flex;
+    flex-direction: column;
+    /* justify-content: center; */
+    width: 450px;
+    padding: 40px;
+    margin-right: 2rem;
+    border-radius: 10px;
+    border: 0px;
+    box-shadow: 0 14px 20px rgb(0,0,0,0.30);
+}
+
+.register-details input{
+    width: 350px;
+    height: 35px;
+    margin-bottom: 1rem;
+    border-radius: 10px;
+    border: 0px;
+}
+
+.register-details select{
+    width: 350px;
+    height: 35px;
+    margin-bottom: 1rem;
+    border-radius: 10px;
+    border: 0px;
+}
+
+.register-details textarea{
+    width: 350px;
+    height: 100px;
+    margin-bottom: 1rem;
+    border-radius: 10px;
+    border: 0px;
+}
+
+.register-button{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.register-button button{
+    width: 350px;
+    height: 40px;
+    margin-bottom: 3rem;
+    background-color: rgb(29, 194, 191);
+    color: white;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-weight: bold;
+    border-radius: 10px;
+    border: 0px;
+    box-shadow: 0 14px 20px rgb(0,0,0,0.30);
+}
+
+.register-worker{
+    
+    background-color: rgb(245, 231, 253);
+    opacity: 70%;
+    display: flex;
+    flex-direction: column;
+    width: 450px;
+    padding: 35px;
+    margin-right: 2rem;
+    border-radius: 10px;
+    border: 0px;
+    box-shadow: 0 14px 20px rgb(0,0,0,0.30);
+}
+
+.register-worker select{
+    width: 350px;
+    height: 35px;
+    margin-bottom: 1rem;
+    border-radius: 10px;
+    border: 0px;
+}
+
+.register-worker input{
+    width: 350px;
+    height: 35px;
+    margin-bottom: 1rem;
+    border-radius: 10px;
+    border: 0px;
+}
+.register-worker textarea{
+    width: 350px;
+    height: 100px;
+    margin-bottom: 1rem;
+    border-radius: 10px;
+    border: 0px;
+}

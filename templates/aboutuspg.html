@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="/static/css/aboutus.css">
+{% endblock %}
+
+{% block code %}
+
+<div class="hero">
+    <h1>About {{ company_name }}</h1>
+    <p>Connecting People. Empowering Work.</p>
+</div>
+<div class="container">
+    <div class="section">
+        <h2>What is {{ company_name }}?</h2>
+        <p>
+            {{ description }}
+        </p>
+        <p>
+            Our platform enables customers to easily find trusted workers for their needs,
+            while helping skilled professionals showcase their talent and get hired quickly.
+        </p>
+    </div>
+
+    <div class="section flex">
+        <img src="{% static 'images/owner.png' %}" alt="Owner">
+        <div>
+            <h2>Meet the Founder</h2>
+            <p>
+                <span class="highlight">{{ owner_name }}</span> is the founder of {{ company_name }},
+                who started this platform in <span class="highlight">{{ founded_year }}</span>.
+            </p>
+            <p>
+                With a passion for technology and problem-solving, the goal was to simplify
+                the hiring process and create opportunities for both workers and customers.
+            </p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Our Mission</h2>
+        <p>
+            To bridge the gap between skilled workers and people who need their services,
+            using a simple, efficient, and reliable digital platform.
+        </p>
+    </div>
+
+    <div class="section">
+        <h2>Our Vision</h2>
+        <p>
+            To become the most trusted and widely used hiring platform,
+            empowering millions of workers and customers worldwide.
+        </p>
+    </div>
+
+    <div class="section">
+        <h2>What We Offer</h2>
+        <ul>
+            <li>Easy job posting and hiring</li>
+            <li>Verified worker profiles</li>
+            <li>Secure communication between users</li>
+            <li>Admin support & enquiry system</li>
+            <li>Real-time updates and tracking</li>
+        </ul>
+    </div>
+</div>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+{% endblock %}

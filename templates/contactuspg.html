@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="/static/css/contactus.css">
+{% endblock %}
+
+{% block code %}
+
+<div class="container">
+    <h1>Contact Us</h1>
+    <p style="text-align:center;">We’re here to help you with any support you need.</p>
+    <div class="top-box">
+        <div class="box">
+            <i class="fa fa-phone"></i>
+            <h3>Call Us</h3>
+            <p>+91 98765 43210</p>
+        </div>
+        <div class="box">
+            <i class="fa fa-envelope"></i>
+            <h3>Email</h3>
+            <p>support@hirepro.com</p>
+        </div>
+        <div class="box">
+            <i class="fa fa-map-marker-alt"></i>
+            <h3>Visit</h3>
+            <p>Kochi, Kerala</p>
+        </div>
+    </div>
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message {{ message.tags }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+    <div class="form-section">
+        <div class="form-container">
+            <form method="POST">
+                {% csrf_token %} 
+                {% if request.user.is_authenticated %}
+                    <input type="text" value="{{ request.user.username }}" disabled>
+                    <input type="email" value="{{ request.user.email }}" disabled>
+                    <select name="subject" required>
+                        <option value="">Select Subject</option>
+                        <option value="Job Issue">Job Issue</option>
+                        <option value="Payment Issue">Payment Issue</option>
+                        <option value="Account Support">Account Support</option>
+                        <option value="Other">Other</option>
+                    </select>
+                    <textarea name="message" rows="5" placeholder="Type your message..." required></textarea>
+                {% else %}
+                    <input type="text" name="username" id="name">
+                    <input type="email" name="email" id="email">
+                    <select name="subject" required>
+                        <option value="">Select Subject</option>
+                        <option value="Job Issue">Job Issue</option>
+                        <option value="Payment Issue">Payment Issue</option>
+                        <option value="Account Support">Account Support</option>
+                        <option value="Other">Other</option>
+                    </select>
+                    <textarea name="message" rows="5" placeholder="Type your message..." required></textarea>
+                {% endif %}
+                <button type="submit">
+                    <i class="fa fa-paper-plane"></i> Send Message
+                </button>
+            </form>
+        </div>
+        <div class="illustration">
+            <img src="{% static 'images/loginimage.png' %}" alt="Support">
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+{% endblock %}

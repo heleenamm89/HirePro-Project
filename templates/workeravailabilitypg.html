@@ -1,0 +1,87 @@
+{% extends 'worker.html' %}
+{% load custom_tags %}
+
+{% block extra_css %}
+
+    <link rel="stylesheet" href="/static/css/workeravail.css">
+
+{% endblock %}
+
+{% block code %}
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header text-white">
+            <h4>Worker Availability (Next 7 Days)</h4>
+        </div>
+        <div class="card-body">
+            <form method="POST">
+                {% csrf_token %}
+                {% for item in next_7_days %}
+                <div class="card mb-3 p-3">
+                    <h5> {{ item.date }} </h5>
+                    <label>
+                        <select name="status_{{ item.date|date:'Y-m-d' }}" class="form-control mb-2">
+                            <option value="available" {% if not item.is_off %} selected {% endif %}>
+                                Available
+                            </option>
+                            <option value="off" {% if item.is_off %} selected {% endif %}>
+                                Off
+                            </option>
+                        </select>
+                    </label>
+                    <div id="slots_{{ item.date|date:'Y-m-d' }}">
+                        {% for slot in item.slots %}
+                        <div class="row mb-2">
+                            <div class="col">
+                                <input type="time" name="start_{{ item.date|date:'Y-m-d' }}" name="end_{{ item.date|date:'Y-m-d' }}" 
+                                value="{{ slot.start_time|time:'H:i' }}" class="form-control">
+                            </div>
+                            <div class="col">
+                                <input type="time" name="end_{{ item.date|date:'Y-m-d' }}" value="{{ slot.end_time|time:'H:i' }}" 
+                                class="form-control">
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <button type="button" class="btn btn-sm btn-secondary" data-date="{{ item.date|date:'Y-m-d' }}" 
+                     onclick="addSlot(this.dataset.date)"> + Add Slot </button>
+                </div>
+                {% endfor %}
+                <button class="form-button btn-success">
+                    Save Changes
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script>
+
+function addSlot(date){
+let container =
+document.getElementById("slots_" + date)
+
+let html = `
+<div class="row mb-2">
+    <div class="col">
+        <input type="time" name="start_${date}" class="form-control">
+    </div>
+    <div class="col">
+        <input type="time" name="end_${date}" class="form-control">
+    </div>
+</div>
+
+`
+container.insertAdjacentHTML(
+"beforeend",
+html
+)
+
+}
+</script>
+
+{% endblock %}

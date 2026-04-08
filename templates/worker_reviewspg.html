@@ -1,0 +1,103 @@
+{% extends 'worker.html' %}
+{% load custom_tags %}
+
+{% block extra_css %}
+
+    <link rel="stylesheet" href="/static/css/workerreviews.css">
+
+{% endblock %}
+
+{% block code %}
+
+<div class="main-container">
+    <h2 class="mb-4">Worker Reviews Dashboard</h2>
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="summary-box bg1">
+                <h3>{{ avg_rating }} / 5 ⭐</h3>
+                <p>Average Rating <br>
+                Total Reviews: {{ total_reviews }}</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="summary-box bg2">
+                <h3>{{ five_star }}</h3>
+                <p>5 Star Reviews</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="summary-box bg3">
+                <h3>{{ three_star }}</h3>
+                <p>3 Star Reviews</p>
+            </div> 
+        </div>
+        <div class="col-md-3">
+            <div class="summary-box bg4">
+                <h3>{{ one_star }}</h3>
+                <p>1 Star Reviews</p>
+            </div> 
+        </div>
+    </div>
+    <h4 class="mb-3">Customer Reviews History</h4>
+    {% for review in reviews %}
+        <div class="review-card">
+            <div class="row">
+                <div class="col-md-8">
+                    <h5>{{ review.customer.first_name }} {{ review.customer.last_name }}</h5>
+                    <hr>
+                    <p><strong>Service :</strong>
+                        {{ review.booking.skill.skill_name }}
+                    </p>
+                    <p><strong>Rating :</strong>
+                        {% for i in "12345"|make_list %}
+                            {% if forloop.counter <= review.rating %}
+                                <span class="star">★</span>
+                            {% else %}
+                                <span class="star">☆</span>
+                            {% endif %}
+                        {% endfor %}
+                    </p>
+                    <p><strong>Comment :</strong>
+                        {{ review.feedback }}
+                    </p>
+                    <p>
+                        <small>
+                            Reviewed on :
+                            {{ review.created_at|date:"d M Y h:i A" }}
+                        </small>
+                    </p>
+                </div>
+                <div class="col-md-4 text-end">
+                    <span class="badge bg-success">
+                        Booking Date :
+                        {{ review.booking.booking_date }}
+                    </span>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="alert alert-warning">
+            No reviews received yet
+        </div>
+    {% endfor %}
+    <div class="card mt-4">
+        <div class="card-header">
+            Review Improvement Suggestions
+        </div>
+        <div class="card-body">
+            <ul>
+                <li>Be punctual for service visits</li>
+                <li>Maintain clear communication with customers</li>
+                <li>Complete work neatly</li>
+                <li>Carry proper tools before visiting</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+
+{% endblock %}
+

@@ -1,0 +1,103 @@
+{% extends 'admin.html' %}
+
+{% block extra_css %}
+
+    <link rel="stylesheet" href="/static/css/adminreviewpg.css">
+
+{% endblock %}
+
+{% block code %}
+
+<div class="main-container">
+    <h3>Admin Reviews Dashboard</h3>
+    <div class="outer-card">
+        <div class="outer-container">
+            <div class="box-container">
+                <div class="card-box blue">
+                    Total Reviews --  {{ total_reviews }}
+                </div>
+            </div>
+            <div class="box-container">
+                <div class="card-box green">
+                    Average Rating --  {{ avg_rating }} ⭐
+                </div>
+            </div>
+            <div class="box-container">
+                <div class="card-box orange">
+                    Today's Reviews --  {{ today_reviews }} ⭐
+                </div>
+            </div>
+            <div class="box-container">
+                <div class="card-box red">
+                    Low Ratings (≤2⭐) --  {{ low_ratings }}
+                </div>
+            </div>
+        </div>
+        <div class="filter-box">
+            <form method="GET">
+                <div class="outer-filter">
+                    <div class="inner-filter">
+                        <label>Select Date:</label>
+                        <input type="date" name="date" class="form-control" value="{{ selected_date }}">
+                    </div>
+                    <div class="inner-filter">
+                        <label>Rating Filter:</label>
+                        <select name="rating" class="form-control">
+                            <option>All</option>
+                            <option value="5" {% if rating_filter == "5" %}selected{% endif %}>5 Star</option>
+                            <option value="4" {% if rating_filter == "4" %}selected{% endif %}>4 Star</option>
+                            <option value="3" {% if rating_filter == "3" %}selected{% endif %}>3 Star</option>
+                            <option value="2" {% if rating_filter == "2" %}selected{% endif %}>2 Star</option>
+                            <option value="1" {% if rating_filter == "1" %}selected{% endif %}>1 Star</option>
+                        </select>
+                    </div>
+                    <div class="inner-filter">
+                        <button class="btn btn-primary">Filter Reviews</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div class="card review-table">
+            <div class="card-body">
+                <table class="table-dark" style="color: black;">
+                    <thead>
+                        <tr>
+                            <th>Customer</th>
+                            <th>Worker</th>
+                            <th>Rating</th>
+                            <th>Comment</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for review in reviews %}
+                            <tr>
+                                <td>{{ review.customer.username }}</td>
+                                <td>{{ review.worker.username }}</td>
+                                <td>{% for i in "12345" %} 
+                                        {% if forloop.counter <= review.rating %}
+                                            <span class="star">★</span>
+                                        {% else %}
+                                            <span class="text-muted">★</span>
+                                        {% endif %}
+                                    {% endfor %}
+                                </td>
+                                <td>{{ review.feedback }}</td>
+                                <td>{{ review.created_at|date:"d M Y" }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <!-- <div class="text-end mt-3">
+            <button class="btn btn-success">Export Reviews</button>
+        </div> -->
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+
+{% endblock %}

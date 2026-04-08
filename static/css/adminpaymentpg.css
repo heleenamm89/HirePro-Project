@@ -1,0 +1,163 @@
+
+.main-container{
+    margin: .8rem;
+    display: flex;
+    flex-direction: column;
+
+}
+
+.card-summary{
+    border-radius:12px;
+    color:white;
+    padding:20px;
+    font-weight:600;
+    font-size: large;
+    width: 230px;
+}
+
+.completed{ background:#2ecc71;}
+.pending{ background:#f39c12;}
+.to-be-paid{ background:#e74c3c;}
+.total{ background:#3498db;}
+
+.table{
+    background:white;
+    border-radius:12px;
+}
+
+.filter-box{
+    background:white;
+    padding:15px;
+    border-radius:10px;
+    margin-bottom:20px;
+}
+
+.outer-card{
+    display: flex;
+    flex-direction: row;
+    gap: 60px;
+    padding: 1rem;
+}
+
+.inner-card{
+    display: flex;
+    flex-direction: row;
+    padding-top: 1rem;
+    padding-right: 1rem;
+}
+
+
+.search-forms form{
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    background-color: #e8e6e6;
+    margin: .5rem;
+    margin-top: .8rem;
+    padding: .5rem;
+    padding-top: 1rem;
+    border-radius: 10px;
+    /* border: 1px; */
+    box-shadow: 0 3px 3px rgb(0,0,0,0.40);
+    width: auto;
+
+}
+.row-search{
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+
+}
+
+.search-forms label{
+    margin-left: .5rem;
+    margin-top: .4rem;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-weight: bold;
+
+}
+
+.inner-box1{
+    width: 300px;
+    height: auto;
+    display: flex;
+    flex-direction: row;
+
+
+}
+
+
+.inner-box1 label{
+    width: 200px;
+    height: 40px;
+    
+}
+
+.inner-box1 select{
+    width: 300px;
+    height: 40px;
+}
+.inner-box1 input{
+    width: 300px;
+    height: 40px;
+}
+
+
+
+.inner-box2 button{
+    width: 150px;
+    height: 35px;
+    margin-right: 1rem;
+    border-radius: 10px;
+    border: 1px;
+    box-shadow: 0 3px 3px rgb(0,0,0,0.40);
+    background-color: rgb(29, 194, 191);
+    color: white;
+    font-weight: bold;
+}
+
+table, th, td {
+    border: 3px solid #ddd;
+}
+
+th {
+    background-color: #343a40;
+    color: white;
+    text-align: center;
+    padding: 12px;
+}
+td {
+    padding: 10px;
+    text-align: center;
+}
+th, td {
+    border-bottom: 1px solid #eee;
+}
+
+.user-details{
+
+    display: flex;
+    flex-direction: column;
+    margin-left: .5rem;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    padding: .8rem;
+    width: auto;
+    box-shadow: 0 3px 2px rgb(0,0,0,0.3);
+    border-radius: 10px;
+    background-color: rgb(232, 234, 234);
+    align-items: center;
+    justify-content: center;
+
+}
+
+.table-row1{
+
+    margin: 1rem;
+    height: 20px;
+    width: 1150px;
+
+}
+
+

@@ -1,0 +1,94 @@
+{% extends 'user.html' %}
+
+{% block extra_css %}
+
+    <link rel="stylesheet" href="/static/css/userdash.css">
+
+{% endblock %}
+
+{% block code %}
+<div class="main-container">
+    <div class="user-dash">
+        <h1>Welcome, {{ request.user.first_name }} !</h1>
+        <p>Find & Hire the Best Professionals for Your Needs</p>
+    </div>
+        <form method="GET" action="{% url 'worker_list' %}">
+            <div class="search-box">
+                <input type="text" name="skill" placeholder="What service do you need?">
+                <select name="city">
+                    <option value="">Select City</option>
+                        {% for i in cities %}
+                            <option value="{{ i.city }}">{{ i.city }}</option>
+                        {% endfor %}
+                </select>
+                <button type="submit">Find Worker</button>
+            </div>
+        </form>
+    <div class="services-content">
+        <div class="service-box">
+            <img src="/static/images/cleaning.png" alt="">
+            <p>House Cleaning</p>
+            <a href="{% url 'worker_list' %}?skill=House Servant">
+                <button>Book Now</button>
+            </a>
+        </div>
+        <div class="service-box">
+            <img src="/static/images/plumbing.png" alt="">
+            <p>Plumbing Works</p>
+            <a href="{% url 'worker_list' %}?skill=Plumber">
+                <button>Book Now</button>
+            </a>
+        </div>
+        <div class="service-box">
+            <img src="/static/images/cook2.png" alt="">
+            <p>Cooks</p>
+            <a href="{% url 'worker_list' %}?skill=Cook">
+                <button>Book Now</button>
+            </a>
+        </div>
+        <div class="service-box">
+            <img src="/static/images/electrical.png" alt="">
+            <p>Electrical Works</p>
+            <a href="{% url 'worker_list' %}?skill=Electrician">
+                <button>Book Now</button>
+            </a>
+        </div>
+        <div class="service-box">
+            <img src="/static/images/painting.png" alt="">
+            <p>Painting Works</p>
+            <a href="{% url 'worker_list' %}?skill=Painter">
+                <button>Book Now</button>
+            </a>
+        </div>
+    </div>
+    <div class="activity-container">
+        <div class="inner-container">
+            <h4>My Bookings</h4>
+            <hr>
+            <p>View and manage your upcoming bookings</p>
+            <a href="{% url 'mybookings' %}" class="form-button">
+                <button type="submit"> View Bookings </button>
+            </a>
+        </div>
+        <div class="inner-container">
+           <h4> Recent Activity</h4>
+           <hr>
+           <ul class="list-group">
+                {% for activity in activities %}
+                    <li class="list-group-item">
+                        {{ activity }}
+                    </li>
+                {% empty %}
+                    <li class="list-group-item text-muted">
+                        No recent activity
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+
+{% endblock %}

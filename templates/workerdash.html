@@ -1,0 +1,100 @@
+{% extends 'worker.html' %}
+
+{% block extra_css %}
+
+    <link rel="stylesheet" href="/static/css/workerdash.css">
+
+{% endblock %}
+
+{% block code %}
+<div class="main-container">
+    <div class="main-container1">
+        <div class="text-container">
+            <h1>Welcome, {{ request.user.first_name }}!</h1>
+            <p>Here's a quick overview of your work</p>
+        </div>
+        <div class="activity-container">
+            <div class="activity-box">
+                <img src="/static/images/clock.png" alt="">
+                <h6>Active Jobs {{ active_jobs }} </h6>
+            </div>
+            <div class="activity-box">
+                <img src="/static/images/completed.png" alt="">
+                <h6>Completed Jobs {{ completed_jobs }} </h6>
+            </div>
+            <div class="activity-box">
+                <img src="/static/images/pending.png" alt="">
+                <h6>Pending Jobs {{ pending_jobs }} </h6>
+            </div>
+            <div class="activity-box">
+                <img src="/static/images/money.png" alt="">
+                <h6>You Earned ₹{{ total_earnings }} </h6>
+            </div>
+        </div>
+        <div class="upcoming-container">
+            <h5>Upcoming Jobs</h5>
+            <hr>
+            <div class="upcoming-inner">
+                {% for i in works %}
+                    <h6>{{ i.skill.skill_name }}</h6>
+                    <small>{{ i.booking_date }}</small>
+                {% empty %}
+                    <p>No upcoming jobs</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    <div class="main-container2">
+        <div class="review-container">
+            <h5>My Ratings
+                <hr>
+                ⭐ {{ average_rating }} / 5
+                <hr>
+                Total Reviews: {{ total_reviews }}
+            </h5>
+        </div>
+       <div class="earning-container">
+           <h5> My Earnings Overview
+                <hr>
+                <canvas id="earningsChart"></canvas>
+            </h5>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+
+{% block scripts %}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+
+    const earningsData = JSON.parse('{{ monthly_earnings|safe|escapejs }}');
+    const ctx = document.getElementById('earningsChart');
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: [
+                'Jan','Feb','Mar','Apr','May','Jun',
+                'Jul','Aug','Sep','Oct','Nov','Dec'
+            ],
+            datasets: [{
+                label: 'Monthly Earnings',
+                data: earningsData,
+                borderWidth: 3,
+                tension: 0.3
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+
+</script>
+
+{% endblock %}

@@ -1,0 +1,159 @@
+{% extends 'admin.html' %}
+
+{% block extra_css %}
+
+    <link rel="stylesheet" href="/static/css/adminuserpg.css">
+
+{% endblock %}
+
+{% block code %}
+
+<div class="main-container">
+    <div class="inner-heading">
+        <h3>User Details Management</h3>
+    </div>
+    <div class="search-select">
+        <div class="search-forms">
+            <form method="GET" class="search-role">
+                {% csrf_token %}
+                <label>Filter by Role:</label>
+                <div class="inner-box1">
+                    <select name="role" class="form-control">
+                        <option value="">All</option>
+                        <option value="customer"
+                        {% if request.GET.role == "customer" %} selected
+                        {% endif %}>Customer</option>
+                        <option value="worker"
+                        {% if request.GET.role == "worker" %} selected
+                        {% endif %}>Worker</option>
+                    </select>
+                </div>
+                <div class="inner-box2">
+                    <button type="submit" class="first-button">Filter</button>
+                </div>
+            </form>
+        </div>
+        <div class="search-forms">
+            <form method="GET" class="search-user">
+                {% csrf_token %}
+                <label>Search User:</label>
+                <div class="inner-box1">
+                    <input type="text" name="search" placeholder="Search by name or email" value="{{ search_query|default:''}}" class="form-control">
+                </div>
+                <div class="inner-box2">
+                    <button type="submit" class="second-button"> Search</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="user-details">
+        <table class="user-table">
+            <thead class="table-row1">
+                <tr>
+                    <th>Profile</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Verification</th>
+                    <th>Action</th>
+                </tr>      
+            </thead>
+            <tbody>
+            {% for user in users %}
+                <tr>
+                    <td>
+                        {% if user.userdetails.profile_pic %}
+                            <img src="{{ user.userdetails.profile_pic.url }}"
+                            width="50"
+                            height="50"
+                            style="border-radius:50%; object-fit:cover;">
+                        {% endif %}
+                    </td>
+                    <td>
+                        {{ user.first_name }}
+                        {{ user.last_name }}
+                    </td>
+                    <td>
+                        {{ user.email }}
+                    </td>
+                    <td>
+                        <span class="span-details">
+                            {{ user.role|title }}
+                        </span>
+                    </td>
+                    <td>
+                        {% if user.role == "worker" %}
+                            {% for worker in worker_details %}
+                                {% if worker.worker.id == user.id %}
+                                    {% if worker.verified %}
+                                        <span class="span-details">
+                                            Approved
+                                        </span>
+                                    {% else %}
+                                        <span class="span-details">
+                                            Pending
+                                        </span>
+                                    {% endif %}
+                                {% endif %}
+                            {% endfor %}
+                        {% else %}
+                        <span class="span-details">
+                            Active
+                        </span>
+                        {% endif %}
+                    </td>
+                    <td>
+                    {% if user.role == "worker" %}
+                        {% for worker in worker_details %}
+                            {% if worker.worker.id == user.id %}
+                                <a href="{{ worker.id_proof.url }}" target="_blank" class="proof-button">
+                                    View ID
+                                </a>
+                                    /
+                                <a href="{{ worker.licence.url }}" target="_blank" class="licence-button">
+                                    View License
+                                </a>
+                            {% endif %}
+                        {% endfor %}
+                    {% else %}
+                        <p>--</p>
+                    {% endif %}
+                    </td>
+                    <td>
+                        {% if user.role == "worker" %}
+                            {% for worker in worker_details %}
+                                {% if worker.worker.id == user.id %}
+                                     {% if not worker.verified  %}
+                                        <form method="POST" action="{% url 'approve_worker' worker.worker.id %}" style="display:inline;">
+                                        {% csrf_token %}
+                                            <button type="submit" class="accept-button" {% if worker.verified %}disabled{% endif %} >Accept</button>
+                                        </form>
+                                         {% endif %}
+                                    <form method="POST" action="{% url 'reject_worker' worker.worker.id %}" style="display:inline;">
+                                    {% csrf_token %}
+                                        <button type="submit"  class="reject-button">Reject</button>
+                                    </form>
+                                {% endif %}
+                            {% endfor %}
+                        {% else %}
+                        <p>--</p>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="text-center"> No users found </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+{% endblock %}

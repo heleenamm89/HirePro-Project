@@ -1,0 +1,191 @@
+{% extends 'base.html' %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="/static/css/home.css">
+{% endblock %}
+
+
+{% block code %}
+
+<div class="main-container">
+    <div class="image-section">
+        <img src="/static/images/bannerfinal.png" alt="">
+        <div class="banner-content">
+            <h1>Find Trusted Workers <br> for Your Home in Minutes</h1>
+            <p>Book verified cleaners, plumbers, electricians, cooks and more.</p>
+        </div>
+        <div class="search-box">
+            <!-- <input type="text" placeholder="What service do you need?"> -->
+            <form method="GET" action="{% url 'workerprofile' %}">
+                <select name="skill">
+                    <option value="">Select Service</option>
+                    {% for i in skills %}
+                        <option value="{{ i.id }}">
+                            {{ i.skill_name }}
+                        </option>
+                    {% endfor %}
+                </select>
+                <select name="city">
+                    <option value="">Enter Location</option>
+                    {% for i in cities %}
+                            <option value="{{ i.id }}">{{ i.city }}</option>
+                    {% endfor %}
+                </select>
+                <button type="submit">Find Worker</button>
+            </form>
+        </div>
+    </div>
+    <div class="services-content">
+        <div class="section-heading">
+            <h2>Our Services</h2>
+        </div>
+        <div class="content-section">
+            <div class="content-box">
+                <img src="/static/images/home_maid1.jpg" alt="">
+                <div class="service-box">
+                    <h5>House Cleaning</h5>
+                    <hr>
+                    <p>50+ Workers Available</p>
+                    <hr>
+                     <a href="{% url 'workerprofile' %}?skill=1">
+                        <button>Hire Now</button>
+                    </a>
+                </div>
+            </div>
+            <div class="content-box">
+                <img src="/static/images/plumber.png" alt="">
+                <div class="service-box">
+                    <h5>Plumbing</h5>
+                    <hr>
+                    <p>50+ Workers Available</p>
+                    <hr>
+                    <a href="{% url 'workerprofile' %}?skill=2">
+                        <button>Hire Now</button>
+                    </a>
+                </div>
+            </div>
+            <div class="content-box">
+                <img src="/static/images/electrician1.png" alt="">
+                <div class="service-box">
+                    <h5>Electrician</h5>
+                    <hr>
+                    <p>50+ Workers Available</p>
+                    <hr>
+                    <a href="{% url 'workerprofile' %}?skill=3">
+                        <button>Hire Now</button>
+                    </a>
+                </div>
+            </div>
+            <div class="content-box">
+                <img src="/static/images/cook1.png" alt="">
+                <div class="service-box">
+                    <h5>Home Cook</h5>
+                    <hr>
+                    <p>50+ Workers Available</p>
+                    <hr>
+                    <a href="{% url 'workerprofile' %}?skill=5">
+                        <button>Hire Now</button>
+                    </a>
+                </div>
+            </div>
+            <div class="content-box">
+                <img src="/static/images/painter1.jpg" alt="">
+                <div class="service-box">
+                    <h5>Painting</h5>
+                    <hr>
+                    <p>50+ Workers Available</p>
+                    <hr>
+                    <a href="{% url 'workerprofile' %}?skill=4">
+                        <button>Hire Now</button>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="hirepro-content">
+        <div class="section-heading"> 
+            <h3>How HirePro Works</h3>
+        </div>
+        <div class="hirepro-section"> 
+            <img src="/static/images/one.png" alt="">  
+            <div class="service-box">
+                <h5>Search Services </h5>
+                <p>Find the worker you need.</p>
+            </div>
+            <img src="/static/images/two.png" alt="">
+            <div class="service-box">   
+                <h5>Choose Worker </h5>
+                <p>Compare ratings and price.</p>
+            </div>
+            <img src="/static/images/three.png" alt="">
+            <div class="service-box">   
+                <h5>Book Instantly </h5>
+                <p>Hire and schedule service.</p>
+            </div>
+            <img src="/static/images/four.png" alt="">
+            <div class="service-box">   
+                <h5>Pay for Service </h5>
+                <p>Upon confirmation, pay for the service.</p>
+            </div>
+        </div>
+    </div>
+    <div class="workers-content">
+        <div class="section-heading">
+            <h3>Featured Workers</h3>
+        </div>
+        <div class="workers-section">
+            {% for worker in featured_workers %}
+                <div class="workers-box">
+                    <div class="service-box">
+                        {% if worker.profile_pic %}
+                            <img src="{{ worker.profile_pic.url }}">
+                        {% endif %}
+                        <h5>
+                            {{ worker.worker.first_name }}
+                            ⭐ {{ worker.rating }}
+                        </h5>
+                        <p>{{ worker.skill }}</p>
+                        <hr>
+                        <p>{{ worker.experience }} yr Experience</p>
+                        <h6>₹{{ worker.charge }}/visit</h6>
+                        <a href="/workerlist/{{ worker.worker.id }}/">
+                            <button>View Profile</button>
+                        </a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+    <div class="reviews-section">
+        <h2 style="text-align:center; margin:20px">
+            Customer Reviews
+        </h2>
+        <div class="review-container">
+            {% for review in reviews_data %}
+                <div class="review-box">
+                    {% if review.profile_pic %}
+                        <img src="{{ review.profile_pic.url }}" class="review-img">
+                    {% else %}
+                        <img src="/static/images/default-user.png" class="review-img">
+                    {% endif %}
+                    <h5>{{ review.customer_name }}</h5>
+                    <p class="worker-name">
+                        Service by {{ review.worker_name }}
+                    </p>
+                    <p class="rating">
+                        ⭐ {{ review.rating }} / 5
+                    </p>
+                    <p class="feedback">
+                        "{{ review.feedback }}"
+                    </p>
+                </div>
+            {% empty %}
+                <p style="text-align:center;">
+                    No reviews available yet
+                </p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+{% endblock %}

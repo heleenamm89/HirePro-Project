@@ -1,0 +1,100 @@
+{% extends 'worker.html' %}
+{% load custom_tags %}
+
+{% block extra_css %}
+
+    <link rel="stylesheet" href="/static/css/workerpay.css">
+
+{% endblock %}
+
+{% block code %}
+
+<div class="container mt-4">
+    <h3>Worker Payment Dashboard</h3>
+    <br>
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card text-white bg-success p-3">
+                <h6>Total Received</h6>
+                <h4>₹ {{ total_received }}</h4>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-warning p-3">
+                <h6>Pending Payments</h6>
+                <h4>₹ {{ pending_amount }}</h4>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-primary p-3">
+                <h6>Jobs Completed</h6>
+                <h4>{{ completed_jobs_count }}</h4>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-info p-3">
+                <h6>Upcoming Work</h6>
+                <h4>{{ upcoming_jobs_count }}</h4>
+            </div>
+        </div>
+    </div>
+    <div class="card p-3">
+        <h5>Payment History</h5>
+        <table class="table table-bordered table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>Date</th>
+                    <th>Customer</th>
+                    <th>Skill</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Booking Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for payment in payments %}
+                <tr>
+                    <td>
+                        {{ payment.payment_date|date:"d M Y" }}
+                    </td>
+                    <td>
+                        {{ payment.booking.customer.first_name }} {{ payment.booking.customer.last_name }} 
+                    </td>
+                    <td>
+                        {{ payment.booking.skill.skill_name }}
+                    </td>
+                    <td>
+                        ₹ {{ payment.amount }}
+                    </td>
+                    <td>
+                        {% if payment.payment_status == "paid" %}
+                            <span class="badge bg-success">
+                                Paid
+                            </span>
+                        {% else %}
+                            <span class="badge bg-warning">
+                                Pending
+                            </span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {{ payment.booking.status }}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6">
+                        No payment history available
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+
+{% endblock %}

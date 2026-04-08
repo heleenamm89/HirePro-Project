@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="/static/css/register.css">
+{% endblock %}
+
+{% block code %}
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="main-container">
+        <h3>Create Your HirePro Account</h3>
+        <div class="register-content">
+                <div class="register-user">
+                    <label>Username:</label>
+                    <input type="text" name="username" placeholder="Username">
+
+                    <label>First Name:</label>
+                    <input type="text" name="first_name" placeholder="First Name" pattern="[A-Za-z ]+" title="First Name should contain only letters" required>
+
+                    <label>Last Name:</label>
+                    <input type="text" name="last_name" placeholder="Last Name" pattern="[A-Za-z ]+" title="Last Name should contain only letters" required>
+
+                    <label>Email:</label>
+                    <input type="email" name ="email" placeholder="Email ID" required>
+
+                    <label>Role:</label>
+                    <select name="role" id="role" onchange="toggleWorkerFields(this.value)">
+                        <option value="">Select</option>
+                        <option value="customer">Customer</option>
+                        <option value="worker">Worker</option>
+                    </select>
+
+                    <label>Password:</label>
+                    <input type="password" name="password" minlength="8" placeholder="Password" required>
+
+                    <label>Confirm Password:</label>
+                    <input type="password" name="confirm_password">
+                </div>
+                    
+                <div class="register-details">
+                    <label>Phone:</label>
+                    <input type="tel" name="phone" placeholder="Phone Number" pattern="[0-9]{10}" maxlength="10" required>
+
+                    <label>Address:</label>
+                    <textarea name="address" placeholder="Address"></textarea>
+
+                    <label>State:</label>
+                        <select name="state" id="state" class="form-control">
+                            <option value="">Select State</option>
+                            {% for i in states %}
+                                <option value="{{ i.id }}">{{ i.state }}</option>
+                            {% endfor %}
+                        </select>
+
+                     <label>City:</label>
+                        <select name="city" id="city" class="form-control">
+                            <option value="">Select City</option>
+                        </select>
+
+                    <label>Pincode:</label>
+                    <input type="text" name="pincode"  placeholder="Pincode">
+
+                    <label>Profile Picture:</label>
+                    <input type="file" name="profile_pic">
+                </div>
+                <div class="register-worker" id="workerFields">
+                    <label>Select Skill:</label>
+                        <select name="skill" id="skill">
+                            <option value="">Select</option>
+                            {% for i in skills %}
+                                <option value="{{ i.id }}">{{ i.skill_name }}</option>
+                            {% endfor %}
+                        </select>
+                    
+                    <label>Experience In Years:</label>
+                    <input type="text" name="experience_years" placeholder="In Years">
+
+                    <label>Self Introduction:</label>
+                    <textarea name="about_worker" placeholder="about yourself"></textarea>
+
+                    <label>Id_Proof:</label>
+                    <input type="file" name="id_proof">
+
+                    <label>Licence:</label>
+                    <input type="file" name="licence">
+
+                </div>       
+        </div>
+        <div class="register-button">
+            <button type="submit">Sign Up</button>
+        </div>
+    </div>
+</form>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script src="{%  static 'js/register.js' %}"></script>
+
+{% endblock %}

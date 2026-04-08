@@ -1,0 +1,90 @@
+
+.main-container{
+
+    display: flex;
+    flex-direction: row;
+    width: auto;
+    /* min-height: 100vh; */
+}
+
+.login-image img{
+    width: 800px;
+    height: 560px ;
+}
+
+.login-form{
+
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: auto;
+    justify-content: center;
+    align-items:center;
+    margin:0;
+}
+
+.login-text{
+    /* background-color: aqua; */
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: auto;
+    justify-content: center;
+    align-items:center ;
+    padding-bottom: .5rem;
+    color: rgb(89, 11, 120);;
+    
+}
+
+.form-items input{
+    width: 400px;
+    height: 40px;
+}
+
+.form-outline{
+    display: flex;
+    flex-direction: column;
+    background-color: rgb(248, 246, 248);
+    width: 520px;
+    height: 380px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    box-shadow: 0 3px 3px rgb(0,0,0,0.40);
+
+}
+
+.form-label{
+    padding-top: .5rem;
+}
+
+.form-text{
+    display: flex;
+    flex-direction: row;
+    margin-top: .6rem;
+    margin-bottom: .6rem;
+    gap: 9rem;
+}
+
+
+
+.form-outline button{
+    width: 400px;
+    height: 35px;
+    border-radius: 10px;
+    border: 0;
+    box-shadow: 0 3px 3px rgb(0,0,0,0.40);
+    background-color: rgb(29, 194, 191);
+    color: white;
+    font-weight: bold;
+}
+
+.form-signup{
+    display: flex;
+    flex-direction: row;
+    padding-top: 1rem;
+    justify-content: center;
+    gap: .2rem;
+
+}
+

@@ -1,0 +1,131 @@
+{% extends 'admin.html' %}
+
+{% block extra_css %}
+
+    <link rel="stylesheet" href="/static/css/admindash.css">
+
+{% endblock %}
+
+{% block code %}
+
+    <div class="main-container">
+        <div class="main-container1">
+            <div class="inner-box">
+                <div class="count-box">
+                    <img src="/static/images/workers2.png" alt="">
+                    <h5>Workers Available</h5> 
+                </div>
+                <div class="count-box1">
+                    <h3>{{ total_workers }}</h3> 
+                </div>
+            </div>
+            
+            <div class="inner-box">
+                <div class="count-box">
+                    <img src="/static/images/workers1.png" alt="">
+                    <h5>Workers Bookings</h5>
+                </div>
+                <div class="count-box1">
+                    <h3>{{ total_worker_bookings }}</h3>
+                </div>
+            </div>
+            <div class="inner-box">
+                <div class="count-box">
+                    <img src="/static/images/customers1.png" alt="">
+                    <h5>Customers Registered</h5>
+                </div>
+                <div class="count-box1">
+                    <h3>{{ total_customers }}</h3>
+                </div>
+            </div>
+            <div class="inner-box">
+                <div class="count-box">
+                    <img src="/static/images/calendar.png" alt="">
+                    <h5>Customer Bookings</h5>
+                </div>
+                <div class="count-box1">
+                    <h3>{{ total_customer_bookings }}</h3>
+                </div>
+            </div>
+        </div>
+
+       <div class="main-container2">
+
+    <div class="graph-box">
+        <h5>Workers Available Today</h5><br>
+        <canvas id="workersChart"></canvas>
+    </div>
+
+    <div class="graph-box">
+        <h5>Workers Bookings Today</h5><br>
+        <canvas id="workerBookingsChart"></canvas>
+    </div>
+</div>
+
+<div class="main-container3">
+
+    <div class="graph-box">
+        <h5>Customers Registered Today</h5><br>
+        <canvas id="customersChart"></canvas>
+    </div>
+
+    <div class="graph-box">
+        <h5>Customer Bookings Today</h5><br>
+        <canvas id="customerBookingsChart"></canvas>
+    </div>
+
+</div>
+    </div>
+
+{% endblock %}
+
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    function createChart(canvasId, label, value, color) {
+
+        const canvas = document.getElementById(canvasId);
+        if (!canvas) return;
+
+        const ctx = canvas.getContext("2d");
+
+        value = Number(value) || 0;  // ensure numeric value
+        const remaining = Math.max(1, value); // prevent empty chart issue
+
+        new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: [label, "Remaining"],
+                datasets: [{
+                    data: [value, remaining],
+                    backgroundColor: [color, "#eaeaea"],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                cutout: "70%",
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        enabled: true
+                    }
+                }
+            }
+        });
+    }
+
+    createChart("workersChart", "Workers", "{{ workers_today|default:0 }}", "#007bff");
+    createChart("workerBookingsChart", "Bookings", "{{ worker_bookings_today|default:0 }}", "#28a745");
+    createChart("customersChart", "Customers", "{{ customers_today|default:0 }}", "#ffc107");
+    createChart("customerBookingsChart", "Bookings", "{{ customer_bookings_today|default:0 }}", "#dc3545");
+
+});
+</script>
+{% endblock %}

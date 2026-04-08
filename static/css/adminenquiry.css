@@ -1,0 +1,142 @@
+.main-container{
+    display: flex;
+    flex-direction: column;
+    margin: .8rem;
+}
+
+
+
+.outer-container{
+    display: flex;
+    flex-direction: row;
+    gap:80px;
+    align-items: center;
+    justify-content: left;
+    margin-top: 20px;
+
+
+}
+
+.box-container{
+    display: flex;
+    flex-direction: row;
+
+}
+
+.outer-card{
+    gap: 80px;
+    padding: 1rem;
+}
+
+.card-box{
+color:white;
+border-radius:12px;
+padding-top:20px;
+padding-bottom: 20px;
+padding-left: 18px;
+padding-right: 50px;
+font-weight:600;
+font-size:large;
+}
+
+.blue{background:#3498db;}
+.green{background:#2ecc71;}
+.orange{background:#f39c12;}
+.red{background:#e74c3c;}
+
+/* .filter-box{
+background:white;
+padding:20px;
+border-radius:10px;
+margin-bottom:20px;
+} */
+
+
+.filter-box{
+    /* display: flex;
+    flex-direction: row; */
+    padding-top:20px;
+    padding-bottom: 20px;
+    border-radius:10px;
+    justify-content: left;
+    align-items: left;
+    margin-top: 1rem;
+    margin-bottom: .5rem;
+}
+
+
+.outer-filter{
+    display: flex;
+    flex-direction: row;
+    justify-content: left;
+    align-items: left;
+    background-color: #ebeaec;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    padding-left: 1rem;
+    box-shadow: 0px 3px 2px rgb(0,0,0,.3);
+    border-radius: 10px;
+    gap:20px;
+    width: 1170px;
+    margin-bottom: 2rem;
+}
+
+
+
+.inner-filter{
+    display: flex;
+    flex-direction: row;
+    /* width: 360px; */
+    justify-content: center;
+    align-items: center;
+}
+
+
+.inner-filter label{
+    width: 100px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.inner-filter input{
+    width: 200px;
+}
+
+.inner-filter select{
+    width: 200px;
+
+}
+
+table, th, td {
+    border: 3px solid #ddd;
+}
+
+th {
+    background-color: #343a40;
+    color: white;
+    text-align: center;
+    padding: 12px;
+    width: 210px;
+
+}
+td {
+    padding: 10px;
+    text-align: center;
+}
+th, td {
+    border-bottom: 1px solid #eee;
+}
+
+
+.inner-filter button{
+    width: 150px;
+    height: 35px;
+    margin-right: 1rem;
+    border-radius: 10px;
+    border: 1px;
+    box-shadow: 0 3px 3px rgb(0,0,0,0.40);
+    background-color: rgb(29, 194, 191);
+    color: white;
+    font-weight: bold;
+}
+

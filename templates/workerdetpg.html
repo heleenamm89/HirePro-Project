@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% block extra_css %}
+
+    <link rel="stylesheet" href="/static/css/workerdetails.css">
+
+{% endblock %}
+
+{% block code %}
+
+<div class="main-container">
+    <h2 class="mb-4">Available Skilled Workers</h2>
+    <div class="outer-container">
+        {% for item in workerlist %}
+            <div class="inner-container">
+                <div class="worker-card">
+                    <div class="outer-card">
+                        <div class="inner-card">
+                            {% if item.user_details.profile_pic %}
+                                <img src="{{ item.user_details.profile_pic.url }}" class="profile-img">
+                            {% endif %}
+                        </div>
+                        <div class="inner-card">
+                            <h5>
+                                {{ item.worker.first_name }} {{ item.worker.last_name }}
+                                {% if item.details.verified %}
+                                    <span class="badge"> Verified </span>
+                                {% endif %} 
+                            </h5>
+                            <p> 
+                                <strong>Skill:</strong>
+                                {{ item.details.skill.skill_name }}
+                            </p>
+                            <p>
+                                <strong>Experience:</strong>
+                                {{ item.details.experience_years }} years
+                            </p>
+                            <p>
+                                <strong>Location:</strong>
+                                {{ item.user_details.city }}
+                            </p>
+                            <p>
+                                <strong>Rating:</strong>
+                                {% if item.rating %}
+                                    ⭐ {{ item.rating.average_rating }} 
+                                    ({{ item.rating.total_reviews }} reviews)
+                                {% else %}
+                                    No ratings yet
+                                {% endif %}
+                            </p>
+                            <p>
+                                <strong>Price:</strong>
+                                {% if item.charges %}
+                                    ₹{{ item.charges.per_visit_charge }} per visit <br>
+                                {% else %}
+                                    Not updated
+                                {% endif %}
+                            </p>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="alert alert-warning">
+                No workers available currently
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+
+{% endblock %}
+

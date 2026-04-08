@@ -1,0 +1,41 @@
+
+.card-box{
+color:white;
+padding:20px;
+border-radius:12px;
+font-weight:600;
+}
+
+.blue{background:#3498db;}
+.purple{background:#8e44ad;}
+.orange{background:#f39c12;}
+.green{background:#2ecc71;}
+
+.booking-card{
+background:white;
+padding:20px;
+border-radius:12px;
+margin-bottom:15px;
+}
+
+
+table, th, td {
+    border: 3px solid #ddd;
+}
+
+th {
+    background-color: #343a40;
+    color: white;
+    text-align: center;
+    padding: 12px;
+    width: 230px;
+
+}
+td {
+    padding: 10px;
+    text-align: center;
+}
+th, td {
+    border-bottom: 1px solid #eee;
+}
+

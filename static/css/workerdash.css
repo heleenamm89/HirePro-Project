@@ -1,0 +1,122 @@
+
+.main-container{
+    display: flex;
+    flex-direction: row;
+}
+
+.main-container1{
+    display: flex;
+    flex-direction: column;
+    width: 800px;
+}
+.main-container2{
+    display: flex;
+    flex-direction: column;
+    width: 400px ;
+    gap:.5rem
+}
+
+.text-container h1{
+    margin-top: 1rem;
+    margin-left: 2rem;
+    color: rgb(15, 159, 152);
+    text-align: left;
+    text-shadow: 0px 2px 3px rgb(0,0,0,0.3);
+}
+
+.text-container p{
+    color: rgb(15, 15, 15);
+    text-align: left;
+    margin-left: 2rem;
+    text-shadow: 0px 2px 3px rgb(0,0,0,0.3);
+}
+
+.activity-container{
+    display: flex;
+    flex-direction: row;
+    width: 600px;
+    gap:10px;
+    margin:2rem;
+}
+
+.activity-box{
+    background-color: aliceblue;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 1rem;
+    padding-right: 4rem;
+    margin-right: .5rem;
+    margin-left: .5rem;
+    border-radius: 10px;
+    border: 1rem;
+    box-shadow: 0 3px 2px rgb(0,0,0,0.3);
+    align-items: center;
+    justify-content: center;
+
+}
+
+.activity-box img{
+    width: 80px;
+    height: 70px;
+}
+
+.activity-box h6{
+
+    text-align: center;
+    font-weight: bold;
+}
+
+.upcoming-container{
+    border-radius: 10px;
+    background-color:aliceblue;
+    margin-top: 1.8rem;
+    margin-left: 2.1rem;
+    margin-right: 2.1rem;
+    box-shadow:0px 2px 3px rgb(0,0,0,0.3);
+    border:1rem;
+
+}
+
+
+.upcoming-container h5{
+
+    padding-top: 1.5rem;
+    padding-left: 1.5rem;
+    padding-bottom: .5rem;
+
+}
+
+.review-container h5{
+    
+    width: 350px;
+    height: 200px;
+    text-align: left;
+    /* font-weight: bold; */
+    margin-left: 2rem;
+    margin-top: 9rem;
+    background-color: aliceblue;
+    padding: 2rem;
+    border-radius: 10px;
+    border: 3rem;
+    box-shadow: 0px 3px 2px rgb(0,0,0,0.3);
+
+}
+
+.earning-container h5{
+    
+    width: 350px;
+    height: auto;
+    text-align: center;
+    margin-left: 2rem;
+    background-color: aliceblue;
+    padding: 2rem;
+    border-radius: 10px;
+    border: 3rem;
+    box-shadow: 0px 3px 2px rgb(0,0,0,0.3);
+    gap: 20px;
+}
+
+.upcoming-inner{
+    padding: 1rem;
+}

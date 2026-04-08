@@ -1,0 +1,107 @@
+{% extends 'admin.html' %}
+
+{% block extra_css %}
+
+    <link rel="stylesheet" href="/static/css/adminenquiry.css">
+
+{% endblock %}
+
+{% block code %}
+
+<div class="main-container">
+    <h3>Admin Enquiries Dashboard</h3>
+    <div class="outer-card">
+        <div class="outer-container">
+            <div class="box-container">
+                <div class="card-box blue">
+                    Total Enquiries -- {{ total_enquiries }}
+                </div>
+            </div>
+            <div class="box-container">
+                <div class="card-box green">
+                    Today's Enquiries -- {{ today_enquiries }}
+                </div>
+            </div>
+            <div class="box-container">
+                <div class="card-box orange">
+                    Pending Replies -- {{ pending_enquiries }}
+                </div>
+            </div>
+            <div class="box-container">
+                <div class="card-box red">
+                    Replied Queries -- {{ replied_enquiries }}
+                </div>
+            </div>
+        </div>
+        <div class="filter-box mt-4">
+            <form method="GET">
+                <div class="outer-filter">
+                    <div class="inner-filter">
+                    <label>Select Date</label>
+                    <input type="date" name="date" class="form-control" value="{{ date_filter }}">
+                </div>
+                <div class="inner-filter">
+                    <label>Status</label>
+                    <select name="status" class="form-control">
+                        <option>All</option>
+                        <option value="pending" {% if status_filter == "pending" %} selected {% endif %}>Pending</option>
+                        <option value="replied" {% if status_filter == "replied" %} selected {% endif %}>Replied</option>
+                    </select>
+                </div>
+                <div class="inner-filter">
+                    <button class="btn btn-primary">Filter</button>
+                </div>
+            </form>
+        </div>
+        <div class="card">
+            <div class="card-body">
+                <table class="table-dark" style="color: black;">
+                    <thead>
+                        <tr>
+                            <th>User</th>
+                            <th>Subject</th>
+                            <th>Message</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th>Reply</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for enquiry in enquiries %}
+                            <tr>
+                                <td>{{ enquiry.user.username }}</td>
+                                <td>{{ enquiry.subject }}</td>
+                                <td>{{ enquiry.message }}</td>
+                                <td>
+                                    {% if enquiry.status == "pending" %}
+                                        <span class="badge bg-warning">Pending</span>
+                                    {% else %}
+                                        <span class="badge bg-success">Replied</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ enquiry.created_at|date:"d M Y" }}</td>
+                                <td>
+                                    {% if enquiry.status == "pending" %}
+                                        <form method="POST" action="{% url 'adminreply_enquiry' enquiry.id %}">
+                                            {% csrf_token %}
+                                            <input type="text" name="reply" placeholder="Type reply..." class="form-control mb-2" required>
+                                            <button class="btn btn-success btn-sm">Send Reply</button>
+                                        </form>
+                                    {% else %}
+                                        {{ enquiry.admin_reply }}
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+
+{% endblock %}

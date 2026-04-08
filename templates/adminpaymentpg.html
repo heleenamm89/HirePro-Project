@@ -1,0 +1,122 @@
+{% extends 'admin.html' %}
+
+{% block extra_css %}
+
+    <link rel="stylesheet" href="/static/css/adminpaymentpg.css">
+
+{% endblock %}
+
+{% block code %}
+
+<div class="main-container">
+    <h3>Admin Payment Dashboard</h3>
+        <div class="outer-card">
+            <div class="inner-card">
+                <div class="card-summary total">
+                    Total ₹ {{ total_payments }}
+                </div>
+            </div>
+            <div class="inner-card">
+                <div class="card-summary completed">
+                    Paid ₹ {{ completed_amount }}
+                </div>
+            </div>
+            <div class="inner-card">
+                <div class="card-summary pending">
+                    Pending ₹ {{ pending_amount }}
+                </div>
+            </div>
+            <div class="inner-card">
+                <div class="card-summary to-be-paid">
+                    To be Paid ₹ {{ pending_amount }}
+                </div>
+            </div>
+        </div>
+        <div class="search-forms">
+            <form method="GET">
+                <div class="row-search">
+                    <div class="inner-box1">
+                        <label>Select Date:</label>
+                        <input type="date" name="date" class="form-control" value="{{ selected_date }}">
+                    </div>
+                    <div class="inner-box1">
+                        <label>Select Status:</label>
+                        <select name="status" class="form-control">
+                            <option>All</option>
+                            <option {% if status_filter == "paid" %}selected{% endif %}>
+                                Paid
+                            </option>
+                            <option {% if status_filter == "pending" %}selected{% endif %}>
+                                Pending
+                            </option>
+                            <option {% if status_filter == "not_required" %}selected{% endif %}>
+                                To Be Paid
+                            </option>
+                        </select>
+                    </div>
+                    <div class="inner-box2">
+                        <button class="btn btn-primary">
+                            Filter
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div class="user-details">
+            <div class="user-table">
+                <table class="table-row1">
+                    <thead>
+                        <tr>
+                            <th>Customer</th>
+                            <th>Worker</th>
+                            <th>Amount</th>
+                            <th>Method</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th>Transaction ID</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for payment in payments %}
+                            <tr>
+                                <td>
+                                    {{ payment.booking.customer.first_name }} {{ payment.booking.customer.last_name }}
+                                </td>
+                                <td>
+                                    {{ payment.booking.worker.first_name }} {{ payment.booking.worker.last_name }}
+                                </td>
+                                <td>
+                                    ₹ {{ payment.total_amount }}
+                                </td>
+                                <td>
+                                    {{ payment.payment_method }}
+                                </td>
+                                <td>
+                                    {% if payment.payment_status == "paid" %}
+                                        <span class="badge bg-success">Paid</span>
+                                    {% elif payment.payment_status == "pending" %}
+                                        <span class="badge bg-warning">Pending</span>
+                                    {% else %}
+                                        <span class="badge bg-secondary">Not Required</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {{ payment.payment_date|date:"d M Y" }}
+                                </td>
+                                <td>
+                                    {{ payment.transaction_id }}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+</div>
+
+
+{% endblock %}
+
+{% block scripts %}
+
+{% endblock %}

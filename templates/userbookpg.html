@@ -1,0 +1,144 @@
+{% extends 'user.html' %}
+{% load custom_tags %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="/static/css/userbook.css">
+{% endblock %}
+
+{% block code %}
+
+<div class="container mt-5">
+    <a href="{% url 'user_workerdet' %}" class="btn btn-secondary mb-3">
+        ← Back to Workers
+    </a>
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-danger">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+    <h3 class="mb-4">Book Appointment</h3>
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <div class="row align-items-center">
+                <div class="col-md-3 text-center">
+                    {% if user_details and user_details.profile_pic %}
+                        <img src="{{ user_details.profile_pic.url }}" class="img-fluid rounded">
+                    {% else %}
+                        <img src="/static/images/default-user.png" class="img-fluid rounded" width="120">
+                    {% endif %}
+                </div>
+                <div class="col-md-9">
+                    <h4>
+                        {{ worker.first_name }}
+                        {{ worker.last_name }}
+                    </h4>
+                    <p>
+                        <strong>Skill:</strong>
+                        {% if worker_details %}
+                            {{ worker_details.skill.skill_name }}
+                        {% else %}
+                            Not updated
+                        {% endif %}
+                    </p>
+                    <p>
+                        <strong>Experience:</strong>
+                        {% if worker_details %}
+                            {{ worker_details.experience_years }} years
+                        {% else %}
+                            Not updated
+                        {% endif %}
+                    </p>
+                     <p>
+                        <strong>Price:</strong>
+                        {% if charges %}
+                            ₹{{ charges.per_visit_charge }} per visit /
+                            ₹{{ charges.per_hr_charge }} per hour
+                        {% else %}
+                            Not updated
+                        {% endif %}
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <h5>Select Date</h5>
+    <div class="mb-4">
+        {% for d in next_7_days %}
+            <a href="?date={{ d|date:'Y-m-d' }}"
+               class="btn btn-outline-primary me-2 mb-2">
+                {{ d|date:"M d, Y" }}
+            </a>
+        {% endfor %}
+    </div>
+    {% if selected_date %}
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <form method="POST">
+                {% csrf_token %}
+                <input type="hidden" name="booking_date" value="{{ selected_date|date:'Y-m-d' }}">
+                <div class="mb-3">
+                    <label class="form-label">Select Available Slot</label>
+                    <select name="booking_time" class="form-control" required>
+                        <option value="">Select Slot</option>
+                        {% for slot in available_slots %}
+                            <option value="{{ slot.start_time|time:'H:i' }}" 
+                            {% if edit_booking and edit_booking.booking_time == slot.start_time %}
+                                selected
+                            {% endif %}>
+                            {{ slot.start_time|time:"h:i A" }}
+                            -
+                            {{ slot.end_time|time:"h:i A" }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Address</label>
+                    <textarea name="address" class="form-control" rows="3" required>{{ edit_booking.address|default:'' }}</textarea>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Phone</label>
+                    <input type="text" name="phone" class="form-control" value="{{ edit_booking.phone|default:'' }}" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Suggestion (optional)</label>
+                    <textarea name="suggestion" class="form-control" rows="2">{{ edit_booking.suggestion|default:'' }}</textarea>
+                </div>
+                <button class="form-button">
+                    {% if edit_booking %}
+                        Update Booking
+                    {% else %}
+                        Confirm Booking
+                    {% endif %}
+                </button>
+            </form>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script>
+
+document.querySelector("select[name='booking_time']")
+?.addEventListener("change", function(){
+
+    const selected =
+        this.options[this.selectedIndex].text;
+
+    document.getElementById("slotPreview")
+        .innerText = "You selected: " + selected;
+
+});
+
+</script>
+
+<p id="slotPreview"
+   style="font-weight:bold;color:green;"></p>
+
+{% endblock %}

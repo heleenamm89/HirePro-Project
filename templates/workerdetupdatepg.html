@@ -1,0 +1,83 @@
+{% extends 'worker.html' %}
+{% load custom_tags %}
+
+{% block extra_css %}
+
+    <link rel="stylesheet" href="/static/css/workerdetails.css">
+
+{% endblock %}
+
+{% block code %}
+
+<div class="container mt-4">
+    <h3>Update Skills & Documents</h3><br>
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="card p-3 mb-3">
+            <label>Select Skill:</label>
+            <select name="skill" class="form-control">
+                <option value="">
+                    Choose Skill
+                </option>
+                {% for skill in skills %}
+                    <option value="{{ skill.id }}" {% if worker_details.skill.id == skill.id %} selected{% endif %}> 
+                        {{ skill.skill_name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="card p-3 mb-3">
+            <label>Experience(Years):</label>
+            <input type="number" name="experience" class="form-control" value="{{ worker_details.experience_years }}">
+        </div>
+        <div class="card p-3 mb-3">
+            <label>About Worker:</label>
+            <textarea name="about_worker" class="form-control" rows="4">
+                {{ worker_details.about_worker }}
+            </textarea>
+        </div>
+        <div class="card p-3 mb-3">
+            <label>Per Hour Charge:</label>
+            <input type="number" step="0.01" name="per_hr_charge" value="{{ worker_charge.per_hr_charge }}" class="form-control">
+            <label>Per Visit Charge:</label>
+            <input type="number" step="0.01" name="per_visit_charge" value="{{ worker_charge.per_visit_charge }}" class="form-control">
+        </div>
+        <div class="card p-3 mb-3">
+            <label>Upload ID Proof:</label>
+            <input type="file" name="id_proof" class="form-control">
+            {% if worker_details.id_proof %} <br>
+                <img src="{{ worker_details.id_proof.url }}" width="150">
+            {% endif %}
+        </div>
+        <div class="card p-3 mb-3">
+            <label>Upload Licence:</label>
+            <input type="file" name="licence" class="form-control">
+            {% if worker_details.licence %} <br>
+                <a href="{{ worker_details.licence.url }}" target="_blank">
+                    View Uploaded Licence
+                </a>
+            {% endif %}
+        </div>
+        <div class="card p-3 mb-3">
+            <label>Status:</label><br>
+            {% if worker_details.verified %}
+                <span class="badge"> 
+                    Verified
+                </span>
+            {% else %}
+                <span class="badge">
+                    Pending Verification
+                </span>
+            {% endif %}
+        </div>
+        <button class="btn btn-success">
+            Save Changes
+        </button>
+    </form>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+
+{% endblock %}

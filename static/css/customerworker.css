@@ -1,0 +1,20 @@
+
+.worker-card{
+border-radius:15px;
+padding:15px;
+background:white;
+box-shadow:0px 3px 12px rgba(0,0,0,0.12);
+margin-bottom:25px;
+}
+
+.profile-img{
+width:120px;
+height:120px;
+object-fit:cover;
+border-radius:10px;
+}
+
+.star{
+color:orange;
+font-size:18px;
+}

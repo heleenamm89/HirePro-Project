@@ -1,0 +1,155 @@
+{% extends 'worker.html' %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="/static/css/workerbookpg.css">
+{% endblock %}
+
+{% block code %}
+
+<div class="container mt-4">
+<h2 class="mb-4">Worker Bookings Dashboard</h2>
+    <div class="alert alert-warning">
+        Pending Requests:
+        <strong>{{ pending_requests }}</strong>
+    </div>
+    <h4>Today's Bookings ({{ today_count }})</h4>
+    <table class="table table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>Customer</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Address</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        {% for booking in todays_bookings %}
+        <tr>
+            <td>{{ booking.customer.username }}</td>
+            <td>{{ booking.booking_date }}</td>
+            <td>{{ booking.booking_time }}</td>
+            <td>{{ booking.address }}</td>
+            <td>
+                {% if booking.status == "pending" %}
+                    <span class="badge bg-warning">Pending</span>
+                {% elif booking.status == "accepted" %}
+                    <span class="badge bg-success">Accepted</span>
+                {% elif booking.status == "rejected" %}
+                    <span class="badge bg-danger">Rejected</span>
+                {% elif booking.status == "cancelled" %}
+                    <span class="badge bg-secondary">Cancelled</span>
+                {% elif booking.status == "completed" %}
+                    <span class="badge bg-primary">Completed</span>
+                {% endif %}
+            </td>
+            <td>
+                {% if booking.status == "pending" %}
+                    <a href="{% url 'accept_booking' booking.id %}" class="btn btn-success btn-sm">
+                        Accept
+                    </a>
+                    <a href="{% url 'reject_booking' booking.id %}" class="btn btn-danger btn-sm">
+                        Reject
+                    </a>
+                {% else %}
+                    No Action
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6">No bookings today</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <h4 class="mt-5">
+        Upcoming Bookings (Next 7 Days) ({{ week_count }})
+    </h4>
+    <table class="table table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>Customer</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        {% for booking in upcoming_bookings %}
+        <tr>
+            <td>{{ booking.customer.username }}</td>
+            <td>{{ booking.booking_date }}</td>
+            <td>{{ booking.booking_time }}</td>
+            <td>
+                {% if booking.status == "pending" %}
+                    <span class="badge bg-warning">Pending</span>
+                {% elif booking.status == "accepted" %}
+                    <span class="badge bg-success">Accepted</span>
+                {% elif booking.status == "rejected" %}
+                    <span class="badge bg-danger">Rejected</span>
+                {% elif booking.status == "cancelled" %}
+                    <span class="badge bg-secondary">Cancelled</span>
+                {% endif %}
+            </td>
+            <td>
+                {% if booking.status == "pending" %}
+                    <a href="{% url 'accept_booking' booking.id %}" class="btn btn-success btn-sm">
+                        Accept
+                    </a>
+                    <a href="{% url 'reject_booking' booking.id %}" class="btn btn-danger btn-sm">
+                        Reject
+                    </a>
+                {% else %}
+                    No Action
+                {% endif %}
+            </td>
+        </tr>{% empty %}
+        <tr>
+            <td colspan="5">No upcoming bookings</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <h4 class="mt-5">
+        Booking History ({{ history_count }})
+    </h4>
+    <table class="table table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>Customer</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        {% for booking in booking_history %}
+        <tr>
+            <td>{{ booking.customer.username }}</td>
+            <td>{{ booking.booking_date }}</td>
+            <td>{{ booking.booking_time }}</td>
+            <td>
+                {% if booking.status == "completed" %}
+                    <span class="badge bg-primary">Completed</span>
+                {% elif booking.status == "cancelled" %}
+                    <span class="badge bg-secondary">Cancelled</span>
+                {% elif booking.status == "rejected" %}
+                    <span class="badge bg-danger">Rejected</span>
+                {% else %}
+                    <span class="badge bg-info">
+                        {{ booking.status }}
+                    </span>     
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4">No booking history</td>
+        </tr>
+            {% endfor %}
+    </table>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+
+{% endblock %}

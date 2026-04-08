@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+
+{% block extra_css %}
+
+    <link rel="stylesheet" href="/static/css/userprofile.css">
+
+{% endblock %}
+
+{% block code %}
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    
+    <div class="main-container">
+        <h3 style="align-items: center;">Edit Your Profile</h3>
+        <div class="inner-container">
+            <div class="profile-container">
+                <div class="profile-pic">
+                    <label>Your Profile Picture</label> <br>
+                        {% if user_details.profile_pic %}
+                        <img src="{{ user_details.profile_pic.url }}"
+                            width="150"
+                            height="150"
+                            style="border-radius: 50%; object-fit: cover; align-content: center;">
+                        {% endif %}
+                        
+                </div>
+                <br>
+                <label>Update Profile Picture:</label>
+                <input type="file" name="profile_pic">
+                <label>Username:</label>
+                <input type="text" value="{{ user.username }}" disabled>
+                <label>Email:</label>
+                <input type="email" value="{{ user.email }}" disabled>
+
+            </div>
+
+            <div class="profile-container">
+
+                <label>First Name:</label>
+                <input type="text" name="first_name" value="{{ user.first_name }}">
+                <label>Last Name:</label>
+                <input type="text" name="last_name" value="{{ user.last_name }}">
+                <label>Phone:</label>
+                <input type="text" name="phone" value="{{ user_details.phone }}">
+                <label>Address Name:</label>
+                <input type="text" name="address" value="{{ user_details.address }}">
+                <label>State:</label>
+                <select name="state" id="state">
+
+                    <option value="">Select State</option>
+
+                    {% for state in states %}
+
+                    <option value="{{ state.id }}"
+                    {% if user_details.state.id == state.id %}
+                    selected
+                    {% endif %}>
+                    {{ state.state }}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+                <label>City:</label>
+                <select name="city" id="city">
+
+                    <option value="">Select City</option>
+
+                    {% for city in cities %}
+
+                    <option value="{{ city.id }}"
+                    {% if user_details.city.id == city.id %}
+                    selected
+                    {% endif %}>{{ city.city }}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+                <label>Pincode:</label>
+                <input type="text" name="pincode" value="{{ user_details.pincode }}">
+            </div>
+                {% if user.role == "worker" %}
+                    <div class="profile-container">
+                        <label>Experience In Years:</label>
+                        <input type="number" name="experience_years" value="{{ worker_details.experience_years }}">
+                        <label>Self Introduction:</label>
+                        <textarea name="about_worker">
+                            {{ worker_details.about_worker }}
+                        </textarea>
+                        <label>Skills:</label>
+                        <input type="text" name="skill" value="{{ worker_details.skill }}">
+                        <input type="hidden" name="skill" value="{{ worker_details.skill.id }}">
+                    </div>
+                {% endif %}
+        </div>
+        <button type="submit">Update</button>
+    </div>
+</form>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+{% endblock %}
